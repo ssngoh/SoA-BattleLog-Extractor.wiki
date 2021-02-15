@@ -30,6 +30,7 @@ Screenshot automation is done by running a batch script which will call adb func
 2. The 20 refers to how many times "next page" will be clicked.
 3. After all the screenshots are taken, this will automatically run the ImageTrim.bat script, which prepares the images taken for OCR reading.
 4. Don't worry if there are a lot of duplicate screenshots at the end, we'll sort them out at the parsing phase. Since we don't know exactly how many screenshot we need to take for the entire minute, we'll be greedy and take more than needed.
+5. If there are no issues, we can move forward to the Battlelog Extractor Screenshot Processing section
 
 ## Capturing halfway
 If you want to capture 20 pages but for whatever reason, it stops before 20 due to reasons (cable disconnect, internet disconnect etc)..
@@ -59,13 +60,30 @@ Here is a step by step breakdown with screenshots
     b. As for where to stop, we'll discuss it more at the Screenshot processing portion.
 
 ***
-
-
+![](https://media.discordapp.net/attachments/810921371886157855/810921414482853908/Screenshot_2021-02-16_010704.png?width=1033&height=560)
 ***
 
 4. Once that is done, press Ctl + C to stop adb.
+5. There will be a file called a.txt
+6. Open the file and then delete the top part that doesn't have /dev/input/event1. (See attached screenshot. Note that what is showing for you may be different from my screenshot)
+***
+![](https://media.discordapp.net/attachments/810921371886157855/810922627785818142/Screenshot_2021-02-16_011431.png?width=268&height=560)
+***
+
+7. Scroll to the end of the file and delete the last line if it just shows /dev/input/event1 without anything after that 
+     a. /dev/input/event1 is for my phone. Yours could be /dev/input/event6 or some other number.
+8. Copy the a.txt to the Assist folder (Can be found at the root of the repo) 
+9. Open a cmd/powershell window and type in python hexDigest.py a.txt
+10. You should then get a "a.scr" file which contains the values for the sendevent. 
+11. Replace the sendevent values in the BattleLogScreenshot.bat with yours. Then type in BattleLogScreenshot.bat 1 to test if they are working.  
+     a. If they are not working, go back to step 2 and try again, this time do extreme actions to make sure its reading your movements.  
+     b. Once its working, you can try deleting the middle portions of the sendevent so that the scrolling will become a skip or jump.  
+
+***
+We'll now setup the tap to go to the next page. 
+1. Go to your phone's developer options -> Turn show pointer location to on
+2. Go back to the game and get the coordinate for the next page arrow
+3. Replace that coordinate with the one in the BattleLogScreenshot.bat script at line ~59 -> adb.exe shell input tap 687 1648
 
 
-
-
-
+That's all! Now we can move to the next section, Battlelog Extractor Screenshot Processing
