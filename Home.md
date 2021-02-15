@@ -33,6 +33,3 @@ Note that the Extractor is not 100% accurate. Its around ~90-95% accurate, but t
 3. OCR reading
 4. Parser
 5. Output to CSV/Excel
-
-
-### 1. Screenshot Automation
