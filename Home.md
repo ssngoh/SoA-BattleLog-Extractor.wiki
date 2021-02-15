@@ -25,8 +25,9 @@
 # Battlelog Extractor 
 ## Overview
 The Battlelog Extractor is done by taking screenshots from the battlelog and then the images are sent to be processed so that the OCR can read them better.
-After that, we parse the images and output csv/excel files.
-Note that the Extractor is not 100% accurate. Its around ~90-95% accurate, but that should be enough to get a feel of the other guild.
+
+After that, we parse the images and output csv/excel files. 
+Note that the Extractor is around ~90-95% accurate, but that should be enough to get a feel of the other guild.
 ## Extraction Steps
 1. Screenshot automation
 2. Screenshot Processing
