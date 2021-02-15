@@ -6,21 +6,33 @@
 
 ## Notes
 1. If you don't have any programming experience, its going to be hard to do the one time initial setup as well as understanding how to fix certain errors
-2. The one time initial setup for this will take at least a while to do (Depending on how many features you want)
+2. The one time initial setup for this will take a while to do (Depending on how many features you want)
 3. The values in the scripts provided are working with the hardware that I am using. You may require different values.
-4. This only works for an android phone as well as the windows OS.
+4. I've only tested this using my own phone (Samsumg Galaxy S7 Edge)
+
+## Caveats 
+We are using OCR to read the screenshots. However, OCR itself has a lot of limitations
+1. We are not able to differentiate between players with the same name.  
+    a. Eg, if everyone in the guild is called Alice, we won't know who is who since the battlelog will only show Alice
+2. OCR does very badly when multiple languages are used  
+    a. If half the guild has non English names, the OCR will probably output quite a bit of rubbish which will take a long time to clean
+3. The training data that the OCR uses doesn't contain special characters.  
+    a. Special characters like a heart, arrow or some other non alphabetical characters will show up as some weird text after the OCR reads it, but as long as its not too extreme, you can edit the parser to take care of that.
+4. The parser portion only works if the language setting of the game is set to English  
+   a. It is possible to make it work in other languages with a bit of work, but I've never actually tried it.
+
 
 ## Software used
 1. Visual Studio
 2. Android Studio (adb is required)
-3. MySQL Workbench
+3. MySQL Workbench (Only for the 2nd project)
 4. ImageMagick https://imagemagick.org/script/download.php#windows
-5. pytesseract (You can use pip to install this)
+5. pytesseract (You can also use pip to install this) https://pypi.org/project/pytesseract/
 
 ## Languages
 1. C#
 2. Python 3.8.7 (3 and above should be okay)
-3. Batch scripting
+3. Windows Batch scripting
 
 # Battlelog Extractor 
 ## Overview
