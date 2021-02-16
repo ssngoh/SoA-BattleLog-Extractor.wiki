@@ -2,7 +2,10 @@
 This step processes the screenshot that was taken from BattleLogScreenshot.bat  
 We process the screenshot because OCR reading does better when the screenshot is processed in a certain way  
 https://tesseract-ocr.github.io/tessdoc/ImproveQuality  
-1. [Image Processing Step by step run through](https://github.com/ssngoh/SoA-BattleLog-Extractor/wiki/Screenshot-Processing/_edit#image-processing-step-by-step-run-through)
+1. [Image Processing Step by step run through](https://github.com/ssngoh/SoA-BattleLog-Extractor/wiki/Screenshot-Processing#image-processing-step-by-step-run-through)
+2. [Joining Images](https://github.com/ssngoh/SoA-BattleLog-Extractor/wiki/Screenshot-Processing#joining-images)
+3. [Joining Images - OCR Limitations]
+4. [Joining Images - Error Margin]
 
 ## Notes
 1. If everything is setup properly, BattleLogScreenshot.bat will run ImageTrim.bat automatically once the screenshots have all been taken
@@ -16,6 +19,7 @@ https://tesseract-ocr.github.io/tessdoc/ImproveQuality
 ## How it works
 1. We'll process the images first. (See image processing step by step run through)
 2. Once that is done, we'll join the images together vertically. This will also ensure that cut off text due to screenshots are joined properly with one another.  (See joining images run through)
+3. We'll run the OCR part automatically after this.
 
 ## Basic Setup
 1. You'll need to have the screenshots from the BattleLogScreenshots.bat 
@@ -89,3 +93,20 @@ Before on the left, after on the right
 We'll be doing one more sharpening pass in case anything was missed out and we are done!
 Before on the left, after on the right   
 ![](https://media.discordapp.net/attachments/810921371886157855/811144939743739964/Screenshot_2021-02-16_160008.png?width=1037&height=560)
+
+# Joining Images - OCR limitations
+Because the OCR has a limit of reading images that has a dimension of 32767 either width or height, we can only join 26 images together or else we'll get an error.  
+This is why we break each "Joined Image" to have only up to 26 images joined together  
+  
+(Reminder: We start from 0.png, not 1.png)  
+**if %%~ni EQU 26 magick convert %%~ni.png -gravity South -chop 0x1104 +repage 26_1.png**  
+**if !loop! LSS 26 set "imagesStr=!imagesStr! !loop!.png"**  
+**if !loop! EQU 26 set "imagesStr=!imagesStr! 26_1.png"**   
+What this code does is, at the 26th image, we take only the top part of the image and then append it to the first 26 images.  
+This is done to prevent any potential loss of data from splitting the images as the end of the 25th image could be cut off like our example above.
+
+# Joining Images - Error Margin
+Note that the joined screenshot need not be perfect. The OCR reader has a certain amount of error tolerance that it can accept.  
+![](https://media.discordapp.net/attachments/810921371886157855/811151243514478592/Screenshot_2021-02-16_152319.png)  
+![](https://media.discordapp.net/attachments/810921371886157855/811151277677084732/out.png?width=364&height=838)  
+The DEF down by 2,677 line is a bit pushed down, but that margin of error is mostly acceptable.
