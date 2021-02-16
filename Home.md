@@ -8,7 +8,8 @@
 1. If you don't have any programming experience, its going to be hard to do the one time initial setup as well as understanding how to fix certain errors
 2. The one time initial setup for this will take a while to do (Depending on how many features you want)
 3. The values in the scripts provided are working with the hardware that I am using. You may require different values.
-4. I've only tested this using my own phone (Samsumg Galaxy S7 Edge)
+4. I've only tested this using my own phone that is not rooted or anything suspicious (Samsumg Galaxy S7 Edge)
+5. This has not been tested on an emulator, so I don't know what will happen if you try it there.
 
 ## Caveats 
 We are using OCR to read the screenshots. However, OCR itself has a lot of limitations
