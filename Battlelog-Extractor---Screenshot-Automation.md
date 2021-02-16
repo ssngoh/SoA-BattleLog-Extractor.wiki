@@ -10,6 +10,9 @@ Screenshot automation is done by running a batch script which will call adb func
 ## Notes
 1. I am using Samsung Galaxy S7 Edge. If you are using another phone, the adb sendevent values may be different.
 
+## Caveats
+1. For the default values in BattleLogScreenshot, there is an issue where sometimes the scrolling will not work properly. This happens around ~5% of the time. At this point I am not sure if its a hardware issue or a getevent issue since I am not able to consistently repro it. That is the reason why the extractor is 90-95% accurate.
+
 ## Scripts used
 1. BattleLogScreenshot.bat
 
