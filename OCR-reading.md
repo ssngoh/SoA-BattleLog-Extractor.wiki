@@ -20,6 +20,7 @@ This is the easiest step of all since there is little that you'll need to config
 
 ## Output to text comparison
 This is what you should get if its done right.  
+  
 Note the highlighted portion in the right image. This is what happens if you try to translate Korean using only English in the OCR. If there are limited Korean characters, we'll handle this in the parser section instead of the OCR section as its better to just translate one language. 
    
 Besides the highlighted words, there are some other weird characters as well. These will all be handled in the parser section.  
