@@ -12,12 +12,13 @@
 
 ## Caveats 
 We are using OCR to read the screenshots. However, OCR itself has a lot of limitations
-1. We are not able to differentiate between players with the same name.  
-    a. Eg, if everyone in the guild is called Alice, we won't know who is who since the battlelog will only show Alice
+1. We are not able to differentiate between players with the same name.
+    a. Eg, if everyone in the guild is called Alice, we won't know who is who since the battlelog will only show Alice  
 2. OCR does very badly when multiple languages are used  
     a. If half the guild has non English names, the OCR will probably output quite a bit of rubbish which will take a long time to clean
 3. The training data that the OCR uses doesn't contain special characters.  
-    a. Special characters like a heart, arrow or some other non alphabetical characters will show up as some weird text after the OCR reads it, but as long as its not too extreme, you can edit the parser to take care of that.
+    a. Special characters like a heart, arrow or some other non alphabetical characters will show up as some weird text after the OCR reads it, but as long as its not too extreme, you can edit the parser to take care of that.  
+    b. Another way is to use a trained data file that matches the font that SoA is using and manually add in those special characters.   However, this is out of the scope of this project for now.
 4. The parser portion only works if the language setting of the game is set to English  
    a. It is possible to make it work in other languages with a bit of work, but I've never actually tried it.
 
@@ -33,6 +34,7 @@ We are using OCR to read the screenshots. However, OCR itself has a lot of limit
 1. C#
 2. Python 3.8.7 (3 and above should be okay)
 3. Windows Batch scripting
+4. MySQL
 
 # Battlelog Extractor 
 ## Overview
