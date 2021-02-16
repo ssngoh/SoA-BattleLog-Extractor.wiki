@@ -16,13 +16,13 @@ Screenshot automation is done by running a batch script which will call adb func
 ## Software needed
 1. Android Studio
 
-## Basic Setup
+## Basic Setup  [(Return)](https://github.com/ssngoh/SoA-BattleLog-Extractor/wiki/Battlelog-Extractor---Screenshot-Automation#overview)
 1. Make sure developer options is turned on
 2. Turn on USB debugging 
 3. Before running the script, you may want to go to settings -> Notifications and turn off all notifications. This is so that the phone's notifications will not interfere with the screenshots taken.
 4. Plug in your phone into your computer then go to the "Test Functionality" section
 
-## Test Functionality
+## Test Functionality  [(Return)](https://github.com/ssngoh/SoA-BattleLog-Extractor/wiki/Battlelog-Extractor---Screenshot-Automation#overview)
 1. Go to BattleLogScreenshot.bat -> line 8 and make sure the platform-tools directory is set to where your platform-tools folder is
 2. Go to line 67 and comment away adb.exe shell reboot
 3. Open cmd or powershell and type BattleLogScreenshot.bat 2
@@ -30,14 +30,14 @@ Screenshot automation is done by running a batch script which will call adb func
 5. If there are no issues with this, you are good to go. Go to the "**How to use**" section
 6. If there are issues, this means that the values given to adb is different from your phone. You'll need to manually key in the values yourself. Go to the "**adb setup**" section
 
-## How to use
+## How to use  [(Return)](https://github.com/ssngoh/SoA-BattleLog-Extractor/wiki/Battlelog-Extractor---Screenshot-Automation#overview)
 1. For post V8.0.0 update, just type BattleLogScreenshot.bat 20
 2. The 20 refers to how many times "next page" will be clicked.
 3. After all the screenshots are taken, this will automatically run the ImageTrim.bat script, which prepares the images taken for OCR reading.
 4. Don't worry if there are a lot of duplicate screenshots at the end, we'll sort them out at the parsing phase. Since we don't know exactly how many screenshot we need to take for the entire minute, we'll be greedy and take more than needed.
 5. If there are no issues, we can move forward to the Battlelog Extractor Screenshot Processing section
 
-## Capturing halfway
+## Capturing halfway  [(Return)](https://github.com/ssngoh/SoA-BattleLog-Extractor/wiki/Battlelog-Extractor---Screenshot-Automation#overview)
 If you want to capture 20 pages but for whatever reason, it stops before 20 due to reasons (cable disconnect, internet disconnect etc)..
 1. Manually go to the page you want to start from
 2. At line 3, change set page's value to the current page
@@ -49,7 +49,7 @@ Eg, if I took screenshots until page 8 and my cable got disconnected.
 2. In BattleLogScreenshot.bat, set page=8
 3. Type BattleLogScreenshot.bat 20
 
-## ADB Setup
+## ADB Setup  [(Return)](https://github.com/ssngoh/SoA-BattleLog-Extractor/wiki/Battlelog-Extractor---Screenshot-Automation#overview)
 This part will be very tedious because there will be a lot of experimenting.  
 We'll be using adb's getevent functionality to record our scrolling and then replay that action multiple times to take our screenshots.  
 If you already know how to do this, then ignore this section and replace the sendevent values in BattleLogScreenshot.bat with yours.  
