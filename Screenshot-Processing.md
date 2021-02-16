@@ -1,7 +1,8 @@
 # Overview
 This step processes the screenshot that was taken from BattleLogScreenshot.bat  
 We process the screenshot because OCR reading does better when the screenshot is processed in a certain way  
-https://tesseract-ocr.github.io/tessdoc/ImproveQuality
+https://tesseract-ocr.github.io/tessdoc/ImproveQuality  
+1. [Image Processing Step by step run through](https://github.com/ssngoh/SoA-BattleLog-Extractor/wiki/Screenshot-Processing/_edit#image-processing-step-by-step-run-through)
 
 ## Notes
 1. If everything is setup properly, BattleLogScreenshot.bat will run ImageTrim.bat automatically once the screenshots have all been taken
@@ -39,13 +40,52 @@ Take away the scroll
 ![](https://media.discordapp.net/attachments/810921371886157855/811123747938631742/0.png?width=486&height=560)
 ## Fourth Step
 **magick convert %%~ni.png -fuzz 40%% -fill white +opaque black %%~ni.png**  
-Change the image to black and white because OCR reading works better in those 2 colors   
+Change the image to black and white because OCR reading works better in those 2 colors.  
+We'll start to join the images vertically after this.  
 ![](https://media.discordapp.net/attachments/810921371886157855/811123985340301322/0.png?width=486&height=560)
+
+# Joining Images
+Now that our images are all processed, its time to join them vertically. This is when you'll know if the values you used in the two commands are correct or wrong. If they are correct, the images should join seamlessly. 
+ - magick convert %%~ni.png -gravity North -chop 0x383 +repage %%~ni.png
+ - magick convert %%~ni.png -gravity South -chop 0x409 +repage %%~ni.png
+
+## First Step
+I'll use 2 images that have been processed as an example. These are the raw images    
+![](https://media.discordapp.net/attachments/810921371886157855/811141074088755210/Screenshot_2021-02-16_154433.png?width=1035&height=560)  
+
+## Second Step
+The images are then processed as detailed in the section above.  
+Note that there seems to be a problem because the text at the bottom is cut off. This is expected as there is no fixed place to completely screenshot the entire combat block.  
+![](https://media.discordapp.net/attachments/810921371886157855/811141471210176553/Screenshot_2021-02-16_154617.png?width=1037&height=560)  
+
+## Third Step
+**magick convert -append !imagesStr! out.png**  
+This combines the images vertically and outputs a combined image named out.png.  
+By combining the images, we managed to fix the text cut off issue!  
+This is when you know that the screenshot that you've taken is working properly or not. If combining messes up your text, it means either  
+     a. You need to redo your getEvent values from the BattleLogScreenshot.bat  
+     b. You may need to change the values on where to crop the images. (default is 383 and 409)  
+![](https://media.discordapp.net/attachments/810921371886157855/811141637744754688/out.png?width=364&height=838)  
+
+## Fourth Step
+**magick convert out.png -bordercolor White -border 10x10 out.png**  
+This just adds a white border for better OCR reading  
+  
+**magick convert out.png -alpha off out.png** 
+Takes away alpha as we don't want any transparency  
+  
+**magick convert -units PixelsPerInch out.png -density 300 out.png** 
+Sets the image to 300 DPI as recommended by the OCR  
+
 ## Fifth Step
-**magick convert %%~ni.png -sharpen 0x10 %%~ni.png**    
-Sharpen the text as it has became a bit faded due to the previous step.    
-![](https://media.discordapp.net/attachments/810921371886157855/811124574555996170/0.png?width=486&height=560)
+**magick convert out.png -morphology erode diamond:1 out.png**  
+https://legacy.imagemagick.org/Usage/morphology/#erode  -> If you are interested in how it works.  
+As the text is quite faint, we'll be doing our first pass of sharpening here.  
+Before on the left, after on the right  
+![](https://media.discordapp.net/attachments/810921371886157855/811144381599186954/Screenshot_2021-02-16_155752.png?width=1037&height=560)
+
 ## Sixth Step
-**magick convert %%~ni.png -morphology erode diamond:1.6 %%~ni.png**    
-2nd pass for sharpening. We'll start to join the images vertically after this.     
-![](https://media.discordapp.net/attachments/810921371886157855/811125029151571978/0.png?width=486&height=560)
+**magick convert out.png -sharpen 0x1 out.png**  
+We'll be doing one more sharpening pass in case anything was missed out and we are done!
+Before on the left, after on the right   
+![](https://media.discordapp.net/attachments/810921371886157855/811144939743739964/Screenshot_2021-02-16_160008.png?width=1037&height=560)
