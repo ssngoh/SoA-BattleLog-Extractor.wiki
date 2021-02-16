@@ -4,8 +4,8 @@ We process the screenshot because OCR reading does better when the screenshot is
 https://tesseract-ocr.github.io/tessdoc/ImproveQuality  
 1. [Image Processing Step by step run through](https://github.com/ssngoh/SoA-BattleLog-Extractor/wiki/Screenshot-Processing#image-processing-step-by-step-run-through)
 2. [Joining Images](https://github.com/ssngoh/SoA-BattleLog-Extractor/wiki/Screenshot-Processing#joining-images)
-3. [Joining Images - OCR Limitations]
-4. [Joining Images - Error Margin]
+3. [Joining Images - OCR Limitations](https://github.com/ssngoh/SoA-BattleLog-Extractor/wiki/Screenshot-Processing#joining-images---ocr-limitations)
+4. [Joining Images - Error Margin](https://github.com/ssngoh/SoA-BattleLog-Extractor/wiki/Screenshot-Processing#joining-images---error-margin)
 
 ## Notes
 1. If everything is setup properly, BattleLogScreenshot.bat will run ImageTrim.bat automatically once the screenshots have all been taken
