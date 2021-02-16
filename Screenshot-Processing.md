@@ -90,7 +90,7 @@ Before on the left, after on the right
 
 ## Sixth Step
 **magick convert out.png -sharpen 0x1 out.png**  
-We'll be doing one more sharpening pass in case anything was missed out and we are done!
+We'll be doing one more sharpening pass in case anything was missed out and we are done!  
 Before on the left, after on the right   
 ![](https://media.discordapp.net/attachments/810921371886157855/811144939743739964/Screenshot_2021-02-16_160008.png?width=1037&height=560)
 
