@@ -2,7 +2,7 @@
 
 ## There are 2 projects in this repository.
 1. Sinoalice Battlelog extractor and parser
-2. Using a discord bot to display queries from SQL. (Code is done but tutorial not updated atm)
+2. Using a discord bot to display queries from SQL. (Code is done but tutorial not updated atm as this is secondary)
 
 ## Notes
 1. If you don't have any programming experience, its going to be hard to do the one time initial setup as well as understanding how to fix certain errors
