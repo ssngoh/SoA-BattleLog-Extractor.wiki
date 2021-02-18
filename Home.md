@@ -63,6 +63,7 @@ We are change this raw image into something that we can use to analyse.
 # Discord bot to display SQL queries (To be updated. Code can be found at the StellarBot folder.)
 ## Overview
 This shows how to use a custom discord bot to display SQL queries. You must have certain things already setup. 
+  
 ![](https://media.discordapp.net/attachments/810921371886157855/811903490452357120/Screenshot_2021-02-18_181305.png?width=1042&height=676)
 
 ## Setup steps
