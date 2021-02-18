@@ -60,12 +60,22 @@ We are change this raw image into something that we can use to analyse.
 1. (After step 5 is done) Inserts the output csv/excel data into MySQL and show them using discord bot
 2. (This is an optional part of step 5). Setup google drive API to download google sheets so that we can use the values inside there to populate what we need for advanced features in the parser. (Without this we can also do it by putting in the values locally but its more troublesome as you'll need to do it alone)
 
-# Discord bot to display SQL queries
+# Discord bot to display SQL queries (To be updated. Code can be found at the StellarBot folder.)
 ## Overview
-This shows how to use a custom discord bot to display SQL queries.
+This shows how to use a custom discord bot to display SQL queries. You must have certain things already setup. 
 ![](https://media.discordapp.net/attachments/810921371886157855/811903490452357120/Screenshot_2021-02-18_181305.png?width=1042&height=676)
+
+## Setup steps
+1. [Setting up Google Drive API](https://developers.google.com/sheets/api/quickstart/python). The code for this part is already done in quickkstart.py, but you should still read and understand this
+2. [Setting up OAuth 2.0](https://support.google.com/cloud/answer/6158849?hl=en&ref_topic=3473162)
+3. [Setting up a basic discord bot] (https://discordpy.readthedocs.io/en/latest/discord.html). This is not a public bot.
+4. [Setting up a local DB in MySQL workbench (You can use other tools if you like)]
+5. This is the [link](https://docs.google.com/spreadsheets/d/12yRy05CDY_0CTW1bZKP6auWUbJC97ZXW9gqpaeRCIvc/edit#gid=254229200) to a copy of the google sheet that I use to copy the data to SQL. (I've cleaned and taken away some stuff that isn't relevant to this setup)
+  - You only need the PlayersDB, EnemyDB, WinloseDB, StellarGuildDB and EnemyGuildDB tabs.
+  - The other tabs are there so as not to mess up the code as each tab is assigned an index. (If you delete the other tabs, you can just edit the code to make it work. I leave it there because I am using all the other tabs in the actual sheet).
 
 ## Caveats 
 1. I have only ran this bot locally and not through a server or hosting service. (It shouldn't have any issues)
 2. The DB is hosted at your own computer. (You can also host it at a server but its out of the scope of this)
+3. I am not a database engineer by training, so my schemas may be clumsy. Feel free to change them to suit your needs but remember to also change the query strings.
 
