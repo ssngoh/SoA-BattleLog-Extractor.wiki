@@ -42,7 +42,14 @@ We are using OCR to read the screenshots. However, OCR itself has a lot of limit
 ## Overview
 The Battlelog Extractor is done by taking screenshots from the battlelog and then the images are sent to be processed so that the OCR can read them better. After that, we parse the images and output csv/excel files. 
 
-Note that the Extractor is around ~90-95% accurate, but that should be enough to get a feel of the other guild.
+Note that the Extractor is around ~90-95% accurate, but that should be enough to get a feel of the other guild.  
+We are change this raw image into something that we can use to analyse.  
+![](https://media.discordapp.net/attachments/810921371886157855/811120924295954442/0.png?width=314&height=558)  
+![](https://media.discordapp.net/attachments/810921371886157855/811155112361066516/Screenshot_2021-02-16_164021.png?width=1031&height=558)  
+![](https://media.discordapp.net/attachments/810921371886157855/811900553495183400/Screenshot_2021-02-18_180231.png?width=623&height=559)  
+![](https://media.discordapp.net/attachments/810921371886157855/811162218896556042/Screenshot_2021-02-16_170853.png?width=1035&height=275)
+
+
 ## Extraction Steps
 1. Screenshot automation
 2. Screenshot Processing
@@ -52,3 +59,13 @@ Note that the Extractor is around ~90-95% accurate, but that should be enough to
 ### Optional Steps
 1. (After step 5 is done) Inserts the output csv/excel data into MySQL and show them using discord bot
 2. (This is an optional part of step 5). Setup google drive API to download google sheets so that we can use the values inside there to populate what we need for advanced features in the parser. (Without this we can also do it by putting in the values locally but its more troublesome as you'll need to do it alone)
+
+# Discord bot to display SQL queries
+## Overview
+This shows how to use a custom discord bot to display SQL queries.
+![](https://media.discordapp.net/attachments/810921371886157855/811903490452357120/Screenshot_2021-02-18_181305.png?width=1042&height=676)
+
+## Caveats 
+1. I have only ran this bot locally and not through a server or hosting service. (It shouldn't have any issues)
+2. The DB is hosted at your own computer. (You can also host it at a server but its out of the scope of this)
+
