@@ -44,10 +44,11 @@ The Battlelog Extractor is done by taking screenshots from the battlelog and the
 
 Note that the Extractor is around ~90-95% accurate, but that should be enough to get a feel of the other guild.  
 We change this raw image into something that we can use to analyse. The images below show the results of the steps that we will be doing  
-![](https://media.discordapp.net/attachments/810921371886157855/811120924295954442/0.png?width=314&height=558)  
-![](https://media.discordapp.net/attachments/810921371886157855/811155112361066516/Screenshot_2021-02-16_164021.png?width=1031&height=558)  
-![](https://media.discordapp.net/attachments/810921371886157855/811900553495183400/Screenshot_2021-02-18_180231.png?width=623&height=559)  
-![](https://media.discordapp.net/attachments/810921371886157855/811162218896556042/Screenshot_2021-02-16_170853.png?width=1035&height=275)
+![](https://soa-github.s3.us-east-1.amazonaws.com/810921371886157855811120924295954442.png?width=314&height=558)  
+![](https://soa-github.s3.us-east-1.amazonaws.com/811121905818009660.png?width=1031&height=558)  
+![](https://soa-github.s3.us-east-1.amazonaws.com/811122776483561482.png?width=1031&height=558)   
+![](https://soa-github.s3.us-east-1.amazonaws.com/811123747938631742.png?width=1031&height=558)
+![](https://soa-github.s3.us-east-1.amazonaws.com/811123985340301322.png?width=1031&height=558)   
 
 
 ## Extraction Steps
